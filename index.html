@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Maternity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDEFEA; --ink:#262A27; --soft:#6B726C; --line:#D5D9D2; --rose:#B58B88;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#171918;--ink:#E9ECE6;--soft:#9AA29B;--line:#2C302D;--rose:#C9A09D}
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+
+/* Cover */
+.cover{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:clamp(24px,6vw,72px);overflow:hidden;color:#fff}
+.cover-bg{position:absolute;inset:0;background-size:cover;background-position:center;background-color:#8D9A92}
+.cover-bg.ph{background-image:linear-gradient(160deg,#C9B1AC 0%,#9DA89F 55%,#6F7C75 100%)}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,22,21,.62),rgba(20,22,21,0) 55%)}
+.cover-text{position:relative;z-index:1;max-width:900px}
+.cover h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,9vw,6.5rem);line-height:1;letter-spacing:-.01em}
+.cover p{margin-top:1rem;font-size:1rem;letter-spacing:.04em;opacity:.9}
+.cover a{position:absolute;z-index:1;right:clamp(24px,6vw,72px);bottom:clamp(24px,6vw,72px);color:#fff;font-size:.95rem;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:2px}
+
+/* Note */
+.note{max-width:34rem;margin:clamp(56px,10vw,120px) auto;padding:0 24px;text-align:center;font-family:var(--serif);font-size:clamp(1.25rem,2.6vw,1.6rem);line-height:1.55;color:var(--ink)}
+.note:empty{display:none}
+
+/* Gallery */
+.gallery{columns:3 280px;column-gap:14px;padding:0 clamp(14px,3vw,40px) clamp(48px,8vw,96px);max-width:1500px;margin:0 auto}
+.tile{break-inside:avoid;margin-bottom:14px;display:block;width:100%;padding:0;border:0;background:var(--line);cursor:zoom-in;overflow:hidden}
+.tile img,.tile .ph-img{display:block;width:100%;height:auto}
+.ph-img{background:linear-gradient(150deg,var(--c1),var(--c2))}
+.tile:hover img,.tile:hover .ph-img{filter:brightness(.94)}
+
+footer{padding:40px 24px 56px;text-align:center;color:var(--soft);font-size:.85rem;border-top:1px solid var(--line)}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(14,16,15,.94)}
+.lb.open{display:flex}
+.lb-stage{max-width:92vw;max-height:86vh;display:flex}
+.lb-stage img,.lb-stage .ph-img{max-width:92vw;max-height:86vh;width:auto;height:auto;object-fit:contain}
+.lb-stage .ph-img{width:min(92vw,calc(86vh*var(--r)));aspect-ratio:var(--r)}
+.lb button{position:absolute;background:none;border:0;color:#fff;cursor:pointer;font:inherit;padding:14px 18px;font-size:1.6rem;line-height:1;opacity:.85}
+.lb button:hover{opacity:1}
+.lb-prev{left:6px;top:50%;transform:translateY(-50%)}
+.lb-next{right:6px;top:50%;transform:translateY(-50%)}
+.lb-close{top:6px;right:6px}
+.lb-count{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;opacity:.7;font-size:.85rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-bg ph" id="coverBg"></div>
+  <div class="cover-text">
+    <h1 id="title"></h1>
+    <p id="subtitle"></p>
+  </div>
+  <a href="#photos">View photos</a>
+</header>
+
+<p class="note" id="note"></p>
+
+<main class="gallery" id="photos" aria-label="Photo gallery"></main>
+
+<footer id="footer"></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lb-close" aria-label="Close">&times;</button>
+  <button class="lb-prev" aria-label="Previous photo">&#8249;</button>
+  <div class="lb-stage" id="stage"></div>
+  <button class="lb-next" aria-label="Next photo">&#8250;</button>
+  <div class="lb-count" id="count"></div>
+</div>
+
+<script>
+/* ==========================================================
+   EDIT THIS BLOCK
+   ========================================================== */
+const CONFIG = {
+  title: "Priya & Arjun",            // shown on the cover
+  subtitle: "Maternity · Bengaluru · 2026", // date, place, anything you like
+  note: "Thirty-six weeks, and the three of us finally in one frame.", // leave "" to hide
+  footer: "Private gallery. Please don't share the link.",
+
+  // Put your photos in the images/ folder and list them here, in order.
+  // The first photo is used as the cover. Leave the list empty to preview
+  // the layout with placeholder tiles.
+  photos: [
+    // "images/01.jpg",
+    // "images/02.jpg",
+    // "images/03.jpg",
+  ]
+};
+/* ========================================================== */
+
+document.title = CONFIG.title + " – Maternity";
+document.getElementById("title").textContent = CONFIG.title;
+document.getElementById("subtitle").textContent = CONFIG.subtitle;
+document.getElementById("note").textContent = CONFIG.note;
+document.getElementById("footer").textContent = CONFIG.footer;
+
+const gallery = document.getElementById("photos");
+const stage = document.getElementById("stage");
+const lb = document.getElementById("lb");
+const count = document.getElementById("count");
+
+// Items: real photos, or placeholders if none are listed.
+let items;
+if (CONFIG.photos.length) {
+  items = CONFIG.photos.map(src => ({ src }));
+  const bg = document.getElementById("coverBg");
+  bg.classList.remove("ph");
+  bg.style.backgroundImage = "url('" + CONFIG.photos[0] + "')";
+} else {
+  const ratios = [0.8, 1.25, 0.67, 1, 0.8, 1.5, 0.75, 1, 0.67, 1.25, 0.8, 1];
+  const pairs = [["#D8C3BE","#B9A3A0"],["#B7C2B9","#8E9D94"],["#E2D5CF","#C4B2AB"],["#A9B5AE","#7D8B83"]];
+  items = ratios.map((r, i) => ({ ratio: r, c: pairs[i % pairs.length] }));
+}
+
+function makeNode(item, alt) {
+  if (item.src) {
+    const img = new Image();
+    img.src = item.src;
+    img.alt = alt;
+    img.loading = "lazy";
+    img.decoding = "async";
+    return img;
+  }
+  const d = document.createElement("div");
+  d.className = "ph-img";
+  d.style.setProperty("--c1", item.c[0]);
+  d.style.setProperty("--c2", item.c[1]);
+  d.style.setProperty("--r", item.ratio);
+  d.style.aspectRatio = item.ratio;
+  d.setAttribute("role", "img");
+  d.setAttribute("aria-label", alt);
+  return d;
+}
+
+items.forEach((item, i) => {
+  const b = document.createElement("button");
+  b.className = "tile";
+  b.setAttribute("aria-label", "Open photo " + (i + 1) + " of " + items.length);
+  b.appendChild(makeNode(item, "Photo " + (i + 1)));
+  b.addEventListener("click", () => open(i));
+  gallery.appendChild(b);
+});
+
+let cur = 0, lastFocus = null;
+function show(i) {
+  cur = (i + items.length) % items.length;
+  stage.replaceChildren(makeNode(items[cur], "Photo " + (cur + 1)));
+  count.textContent = (cur + 1) + " / " + items.length;
+}
+function open(i) {
+  lastFocus = document.activeElement;
+  show(i);
+  lb.classList.add("open");
+  document.body.style.overflow = "hidden";
+  lb.querySelector(".lb-close").focus();
+}
+function close() {
+  lb.classList.remove("open");
+  document.body.style.overflow = "";
+  if (lastFocus) lastFocus.focus();
+}
+lb.querySelector(".lb-close").onclick = close;
+lb.querySelector(".lb-prev").onclick = () => show(cur - 1);
+lb.querySelector(".lb-next").onclick = () => show(cur + 1);
+lb.addEventListener("click", e => { if (e.target === lb || e.target === stage) close(); });
+document.addEventListener("keydown", e => {
+  if (!lb.classList.contains("open")) return;
+  if (e.key === "Escape") close();
+  if (e.key === "ArrowLeft") show(cur - 1);
+  if (e.key === "ArrowRight") show(cur + 1);
+});
+let x0 = null;
+lb.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener("touchend", e => {
+  if (x0 === null) return;
+  const dx = e.changedTouches[0].clientX - x0;
+  if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+  x0 = null;
+});
+</script>
+</body>
+</html>
