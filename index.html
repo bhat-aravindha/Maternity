@@ -4,76 +4,91 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2B1F1A">
 <title>Maternity</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#EDEFEA; --ink:#262A27; --soft:#6B726C; --line:#D5D9D2; --rose:#B58B88;
+  --espresso:#2B1F1A; --clay:#C39A82; --clay-soft:#E3CDBE;
+  --ivory:#F7F4EE; --ink:#2A2E36; --blue:#6F86A8; --blue-soft:#C9D3E2;
   --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--bg:#171918;--ink:#E9ECE6;--soft:#9AA29B;--line:#2C302D;--rose:#C9A09D}
-}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
-:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.brown :focus-visible{outline-color:var(--clay)}
 
-/* Cover */
-.cover{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:clamp(24px,6vw,72px);overflow:hidden;color:#fff}
-.cover-bg{position:absolute;inset:0;background-size:cover;background-position:center;background-color:#8D9A92}
-.cover-bg.ph{background-image:linear-gradient(160deg,#C9B1AC 0%,#9DA89F 55%,#6F7C75 100%)}
-.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,22,21,.62),rgba(20,22,21,0) 55%)}
-.cover-text{position:relative;z-index:1;max-width:900px}
-.cover h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,9vw,6.5rem);line-height:1;letter-spacing:-.01em}
-.cover p{margin-top:1rem;font-size:1rem;letter-spacing:.04em;opacity:.9}
-.cover a{position:absolute;z-index:1;right:clamp(24px,6vw,72px);bottom:clamp(24px,6vw,72px);color:#fff;font-size:.95rem;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:2px}
+/* Hero: one panel per outfit */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:100svh;position:relative}
+.panel{position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,14,11,.5),rgba(20,14,11,0) 45%)}
+.panel a{position:relative;z-index:1;margin:0 0 clamp(20px,4vw,44px) clamp(20px,4vw,44px);color:#fff;font-size:.95rem;letter-spacing:.03em;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.65);padding-bottom:2px}
+.titleblock{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#fff;width:min(90vw,980px);pointer-events:none;text-shadow:0 2px 28px rgba(20,14,11,.55)}
+.titleblock h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.8rem,9.5vw,7rem);line-height:1;letter-spacing:-.01em}
+.titleblock p{margin-top:1.1rem;font-size:1rem;letter-spacing:.05em}
+@media (max-width:720px){
+  .hero{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+  .panel img{object-position:50% 22%}
+}
 
 /* Note */
-.note{max-width:34rem;margin:clamp(56px,10vw,120px) auto;padding:0 24px;text-align:center;font-family:var(--serif);font-size:clamp(1.25rem,2.6vw,1.6rem);line-height:1.55;color:var(--ink)}
-.note:empty{display:none}
+.note{background:var(--ivory);padding:clamp(64px,11vw,130px) 24px;text-align:center}
+.note p{max-width:32rem;margin:0 auto;font-family:var(--serif);font-size:clamp(1.3rem,2.8vw,1.75rem);line-height:1.5}
 
-/* Gallery */
-.gallery{columns:3 280px;column-gap:14px;padding:0 clamp(14px,3vw,40px) clamp(48px,8vw,96px);max-width:1500px;margin:0 auto}
-.tile{break-inside:avoid;margin-bottom:14px;display:block;width:100%;padding:0;border:0;background:var(--line);cursor:zoom-in;overflow:hidden}
-.tile img,.tile .ph-img{display:block;width:100%;height:auto}
-.ph-img{background:linear-gradient(150deg,var(--c1),var(--c2))}
-.tile:hover img,.tile:hover .ph-img{filter:brightness(.94)}
+/* Chapters */
+.chapter{padding:clamp(56px,9vw,110px) clamp(14px,3vw,44px) clamp(56px,9vw,110px)}
+.chapter header{max-width:1500px;margin:0 auto clamp(28px,5vw,56px);padding:0 4px}
+.chapter h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.05}
+.chapter header p{margin-top:.7rem;max-width:30rem;opacity:.8}
+.brown{background:var(--espresso);color:#F1E6DD}
+.brown h2{color:var(--clay-soft)}
+.white{background:var(--ivory);color:var(--ink)}
+.white h2{color:var(--blue)}
 
-footer{padding:40px 24px 56px;text-align:center;color:var(--soft);font-size:.85rem;border-top:1px solid var(--line)}
+.grid{columns:3 300px;column-gap:14px;max-width:1500px;margin:0 auto}
+.tile{break-inside:avoid;margin:0 0 14px;display:block;width:100%;padding:0;border:0;cursor:zoom-in;overflow:hidden;background:rgba(127,127,127,.18)}
+.tile img{display:block;width:100%;height:auto;transition:transform .5s ease}
+.tile:hover img{transform:scale(1.025)}
+
+footer{background:var(--ivory);padding:44px 24px 56px;text-align:center;color:#6A6F78;font-size:.85rem}
 
 /* Lightbox */
-.lb{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(14,16,15,.94)}
+.lb{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(14,12,11,.95)}
 .lb.open{display:flex}
-.lb-stage{max-width:92vw;max-height:86vh;display:flex}
-.lb-stage img,.lb-stage .ph-img{max-width:92vw;max-height:86vh;width:auto;height:auto;object-fit:contain}
-.lb-stage .ph-img{width:min(92vw,calc(86vh*var(--r)));aspect-ratio:var(--r)}
-.lb button{position:absolute;background:none;border:0;color:#fff;cursor:pointer;font:inherit;padding:14px 18px;font-size:1.6rem;line-height:1;opacity:.85}
+.lb-stage img{display:block;max-width:92vw;max-height:86vh;width:auto;height:auto;object-fit:contain}
+.lb button{position:absolute;background:none;border:0;color:#fff;cursor:pointer;font:inherit;padding:14px 18px;font-size:1.7rem;line-height:1;opacity:.8}
 .lb button:hover{opacity:1}
 .lb-prev{left:6px;top:50%;transform:translateY(-50%)}
 .lb-next{right:6px;top:50%;transform:translateY(-50%)}
 .lb-close{top:6px;right:6px}
-.lb-count{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;opacity:.7;font-size:.85rem}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.lb-count{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;opacity:.65;font-size:.85rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile img{transition:none}}
 </style>
 </head>
 <body>
 
-<header class="cover">
-  <div class="cover-bg ph" id="coverBg"></div>
-  <div class="cover-text">
-    <h1 id="title"></h1>
-    <p id="subtitle"></p>
-  </div>
-  <a href="#photos">View photos</a>
+<header class="hero">
+  <div class="panel"><img id="heroA" alt=""><a href="#brown" id="linkA"></a></div>
+  <div class="panel"><img id="heroB" alt=""><a href="#white" id="linkB"></a></div>
+  <div class="titleblock"><h1 id="title"></h1><p id="subtitle"></p></div>
 </header>
 
-<p class="note" id="note"></p>
+<section class="note"><p id="note"></p></section>
 
-<main class="gallery" id="photos" aria-label="Photo gallery"></main>
+<section class="chapter brown" id="brown" aria-labelledby="h-brown">
+  <header><h2 id="h-brown"></h2><p id="d-brown"></p></header>
+  <div class="grid" id="g-brown"></div>
+</section>
+
+<section class="chapter white" id="white" aria-labelledby="h-white">
+  <header><h2 id="h-white"></h2><p id="d-white"></p></header>
+  <div class="grid" id="g-white"></div>
+</section>
 
 <footer id="footer"></footer>
 
@@ -87,96 +102,68 @@ footer{padding:40px 24px 56px;text-align:center;color:var(--soft);font-size:.85r
 
 <script>
 /* ==========================================================
-   EDIT THIS BLOCK
+   EDIT THIS BLOCK: names, text and which photo is the hero.
    ========================================================== */
 const CONFIG = {
-  title: "Swathi & Aravindha",            // shown on the cover
-  subtitle: "Maternity · Bengaluru · 2026", // date, place, anything you like
-  note: "Thirty weeks, and the three of us finally in one frame.", // leave "" to hide
+  title: "Priya & Arjun",
+  subtitle: "Maternity · Bengaluru · 2026",
+  note: "Thirty-six weeks, and the three of us finally in one frame.",
   footer: "Private gallery. Please don't share the link.",
-
-  // Put your photos in the images/ folder and list them here, in order.
-  // The first photo is used as the cover. Leave the list empty to preview
-  // the layout with placeholder tiles.
-  photos: [
-    // "images/01.jpg",
-    // "images/02.jpg",
-    // "images/03.jpg",
-  ]
+  brown: { title: "Brown", text: "Golden hour in the eucalyptus grove." },
+  white: { title: "White", text: "Soft morning light across the fields." },
+  heroBrown: "brown-08.jpg",   // left panel on desktop, top on phones
+  heroWhite: "white-12.jpg"    // right panel on desktop, bottom on phones
 };
 /* ========================================================== */
 
+const PHOTOS = {"brown":[{"f":"brown-01.jpg","w":533,"h":800},{"f":"brown-02.jpg","w":800,"h":533},{"f":"brown-03.jpg","w":533,"h":800},{"f":"brown-04.jpg","w":533,"h":800},{"f":"brown-05.jpg","w":533,"h":800},{"f":"brown-06.jpg","w":533,"h":800},{"f":"brown-07.jpg","w":533,"h":800},{"f":"brown-08.jpg","w":533,"h":800},{"f":"brown-09.jpg","w":533,"h":800},{"f":"brown-10.jpg","w":533,"h":800},{"f":"brown-11.jpg","w":800,"h":533},{"f":"brown-12.jpg","w":533,"h":800},{"f":"brown-13.jpg","w":800,"h":533},{"f":"brown-14.jpg","w":800,"h":533},{"f":"brown-15.jpg","w":533,"h":800}],"white":[{"f":"white-01.jpg","w":800,"h":533},{"f":"white-02.jpg","w":800,"h":533},{"f":"white-03.jpg","w":800,"h":533},{"f":"white-04.jpg","w":533,"h":800},{"f":"white-05.jpg","w":533,"h":800},{"f":"white-06.jpg","w":800,"h":533},{"f":"white-07.jpg","w":800,"h":533},{"f":"white-08.jpg","w":800,"h":533},{"f":"white-09.jpg","w":533,"h":800},{"f":"white-10.jpg","w":800,"h":533},{"f":"white-11.jpg","w":533,"h":800},{"f":"white-12.jpg","w":533,"h":800},{"f":"white-13.jpg","w":800,"h":533},{"f":"white-14.jpg","w":533,"h":800}]};
+
+const $ = id => document.getElementById(id);
 document.title = CONFIG.title + " – Maternity";
-document.getElementById("title").textContent = CONFIG.title;
-document.getElementById("subtitle").textContent = CONFIG.subtitle;
-document.getElementById("note").textContent = CONFIG.note;
-document.getElementById("footer").textContent = CONFIG.footer;
+$("title").textContent = CONFIG.title;
+$("subtitle").textContent = CONFIG.subtitle;
+$("note").textContent = CONFIG.note;
+$("footer").textContent = CONFIG.footer;
+["brown","white"].forEach(k => { $("h-"+k).textContent = CONFIG[k].title; $("d-"+k).textContent = CONFIG[k].text; });
+$("linkA").textContent = CONFIG.brown.title + " photos";
+$("linkB").textContent = CONFIG.white.title + " photos";
+$("heroA").src = "images/full/" + CONFIG.heroBrown;
+$("heroB").src = "images/full/" + CONFIG.heroWhite;
+$("heroA").alt = CONFIG.title + ", " + CONFIG.brown.title.toLowerCase();
+$("heroB").alt = CONFIG.title + ", " + CONFIG.white.title.toLowerCase();
 
-const gallery = document.getElementById("photos");
-const stage = document.getElementById("stage");
-const lb = document.getElementById("lb");
-const count = document.getElementById("count");
-
-// Items: real photos, or placeholders if none are listed.
-let items;
-if (CONFIG.photos.length) {
-  items = CONFIG.photos.map(src => ({ src }));
-  const bg = document.getElementById("coverBg");
-  bg.classList.remove("ph");
-  bg.style.backgroundImage = "url('" + CONFIG.photos[0] + "')";
-} else {
-  const ratios = [0.8, 1.25, 0.67, 1, 0.8, 1.5, 0.75, 1, 0.67, 1.25, 0.8, 1];
-  const pairs = [["#D8C3BE","#B9A3A0"],["#B7C2B9","#8E9D94"],["#E2D5CF","#C4B2AB"],["#A9B5AE","#7D8B83"]];
-  items = ratios.map((r, i) => ({ ratio: r, c: pairs[i % pairs.length] }));
-}
-
-function makeNode(item, alt) {
-  if (item.src) {
+const all = [];
+["brown","white"].forEach(k => {
+  PHOTOS[k].forEach(p => {
+    const i = all.length;
+    all.push(p);
+    const b = document.createElement("button");
+    b.className = "tile";
+    b.setAttribute("aria-label", "Open photo " + (i + 1));
     const img = new Image();
-    img.src = item.src;
-    img.alt = alt;
-    img.loading = "lazy";
-    img.decoding = "async";
-    return img;
-  }
-  const d = document.createElement("div");
-  d.className = "ph-img";
-  d.style.setProperty("--c1", item.c[0]);
-  d.style.setProperty("--c2", item.c[1]);
-  d.style.setProperty("--r", item.ratio);
-  d.style.aspectRatio = item.ratio;
-  d.setAttribute("role", "img");
-  d.setAttribute("aria-label", alt);
-  return d;
-}
-
-items.forEach((item, i) => {
-  const b = document.createElement("button");
-  b.className = "tile";
-  b.setAttribute("aria-label", "Open photo " + (i + 1) + " of " + items.length);
-  b.appendChild(makeNode(item, "Photo " + (i + 1)));
-  b.addEventListener("click", () => open(i));
-  gallery.appendChild(b);
+    img.src = "images/thumb/" + p.f;
+    img.width = p.w; img.height = p.h;
+    img.alt = CONFIG[k].title + " photo " + (PHOTOS[k].indexOf(p) + 1);
+    img.loading = "lazy"; img.decoding = "async";
+    b.appendChild(img);
+    b.addEventListener("click", () => open(i));
+    $("g-" + k).appendChild(b);
+  });
 });
 
+const lb = $("lb"), stage = $("stage"), count = $("count");
 let cur = 0, lastFocus = null;
 function show(i) {
-  cur = (i + items.length) % items.length;
-  stage.replaceChildren(makeNode(items[cur], "Photo " + (cur + 1)));
-  count.textContent = (cur + 1) + " / " + items.length;
+  cur = (i + all.length) % all.length;
+  const img = new Image();
+  img.src = "images/full/" + all[cur].f;
+  img.alt = "Photo " + (cur + 1);
+  stage.replaceChildren(img);
+  count.textContent = (cur + 1) + " / " + all.length;
+  const nxt = new Image(); nxt.src = "images/full/" + all[(cur + 1) % all.length].f;
 }
-function open(i) {
-  lastFocus = document.activeElement;
-  show(i);
-  lb.classList.add("open");
-  document.body.style.overflow = "hidden";
-  lb.querySelector(".lb-close").focus();
-}
-function close() {
-  lb.classList.remove("open");
-  document.body.style.overflow = "";
-  if (lastFocus) lastFocus.focus();
-}
+function open(i) { lastFocus = document.activeElement; show(i); lb.classList.add("open"); document.body.style.overflow = "hidden"; lb.querySelector(".lb-close").focus(); }
+function close() { lb.classList.remove("open"); document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
 lb.querySelector(".lb-close").onclick = close;
 lb.querySelector(".lb-prev").onclick = () => show(cur - 1);
 lb.querySelector(".lb-next").onclick = () => show(cur + 1);
